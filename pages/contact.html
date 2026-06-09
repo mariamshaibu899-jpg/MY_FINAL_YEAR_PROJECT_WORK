@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact LuxeStudio for photoshoot and make-up bookings.">
+  <title>Contact | LuxeStudio Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero" style="--hero-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85');">
+      <div class="hero-media"></div>
+      <div class="hero-overlay"></div>
+      <div class="container page-hero-content reveal">
+        <p class="eyebrow">Contact Studio</p>
+        <h1>Let us plan the right look and session.</h1>
+        <p>Send a message to the studio, call directly, or visit our Lagos location for booking support.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <form class="form-panel form-grid reveal" id="contact-form">
+          <div class="field">
+            <label for="fullname">Full Name</label>
+            <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field full">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required>
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <div class="field full">
+            <button class="btn btn-primary" type="submit"><i data-lucide="send"></i><span>Send Message</span></button>
+          </div>
+        </form>
+
+        <div class="info-grid" style="grid-template-columns:1fr;">
+          <article class="info-card reveal">
+            <i data-lucide="phone"></i>
+            <h3>Phone Number</h3>
+            <p><a href="tel:+2348001112222">+234 800 111 2222</a></p>
+          </article>
+          <article class="info-card reveal">
+            <i data-lucide="mail"></i>
+            <h3>Email Address</h3>
+            <p><a href="mailto:bookings@luxestudio.com">bookings@luxestudio.com</a></p>
+          </article>
+          <article class="info-card reveal">
+            <i data-lucide="map-pin"></i>
+            <h3>Business Location</h3>
+            <p>24 Admiralty Way, Victoria Island, Lagos, Nigeria</p>
+          </article>
+          <article class="info-card reveal">
+            <i data-lucide="share-2"></i>
+            <h3>Social Links</h3>
+            <p>@luxestudio.ng · Instagram · TikTok · Facebook</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/contact.js"></script>
+</body>
+</html>

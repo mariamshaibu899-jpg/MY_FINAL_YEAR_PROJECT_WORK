@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LuxeStudio is a premium photoshoot and make-up booking platform for beauty, wedding, event, graduation, and studio appointments.">
+  <title>LuxeStudio Booking | Photoshoot and Make-Up Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="home-hero">
+      <div class="hero-media"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content reveal">
+        <p class="eyebrow">Premium Beauty Studio</p>
+        <h1><span>LuxeStudio</span><span>Booking</span></h1>
+        <p class="hero-copy">Book refined photography sessions and flawless make-up appointments for weddings, birthdays, graduations, events, portraits, and studio moments.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="pages/services.html"><i data-lucide="calendar-check"></i><span>Book Appointment</span></a>
+          <a class="btn btn-soft" href="pages/gallery.html"><i data-lucide="images"></i><span>View Gallery</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip container reveal" aria-label="Studio statistics">
+      <article>
+        <strong data-stat-total-bookings>420+</strong>
+        <span>Bookings handled</span>
+      </article>
+      <article>
+        <strong>12</strong>
+        <span>Signature services</span>
+      </article>
+      <article>
+        <strong>4.9/5</strong>
+        <span>Client rating</span>
+      </article>
+      <article>
+        <strong>24hr</strong>
+        <span>Admin response</span>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="container section-heading reveal">
+        <p class="eyebrow">Featured Services</p>
+        <h2>Studio polish for meaningful days.</h2>
+        <a href="pages/services.html" class="text-link">Explore all services <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="container service-grid compact" id="featured-services"></div>
+    </section>
+
+    <section class="section soft-band">
+      <div class="container split-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Gallery Preview</p>
+          <h2>Clean frames, luminous skin, elegant details.</h2>
+          <p>Browse weddings, portraits, events, traditional looks, and studio sessions created for clients who care about presentation.</p>
+          <a href="pages/gallery.html" class="btn btn-outline"><i data-lucide="sparkles"></i><span>Open Gallery</span></a>
+        </div>
+        <div class="gallery-mosaic reveal" id="home-gallery-preview"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container section-heading center reveal">
+        <p class="eyebrow">Testimonials</p>
+        <h2>Clients leave looking and feeling ready.</h2>
+      </div>
+      <div class="container testimonial-grid" id="testimonial-grid"></div>
+    </section>
+
+    <section class="section contact-band">
+      <div class="container contact-band-inner reveal">
+        <div>
+          <p class="eyebrow">Reserve A Date</p>
+          <h2>Make your next shoot beautifully simple.</h2>
+          <p>Tell us the service, choose a date and time, and track every status from pending to completed.</p>
+        </div>
+        <div class="contact-band-actions">
+          <a href="pages/services.html" class="btn btn-primary"><i data-lucide="calendar-plus"></i><span>Start Booking</span></a>
+          <a href="pages/contact.html" class="btn btn-ghost"><i data-lucide="phone"></i><span>Contact Studio</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

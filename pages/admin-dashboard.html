@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard for LuxeStudio Booking.">
+  <title>Admin Dashboard | LuxeStudio Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="admin-dashboard">
+  <div id="site-header"></div>
+  <main class="page-shell">
+    <div class="container dashboard-title">
+      <div>
+        <p class="eyebrow">Admin Dashboard</p>
+        <h1>Studio control room.</h1>
+        <p>Signed in as <span id="admin-name">Administrator</span></p>
+      </div>
+      <button class="btn btn-gold" type="button" id="seed-data"><i data-lucide="database"></i><span>Load Sample Data</span></button>
+    </div>
+
+    <div class="container dashboard-layout">
+      <aside class="dashboard-panel dashboard-sidebar">
+        <button class="tab-btn active" type="button" data-tab="dashboard"><i data-lucide="chart-no-axes-combined"></i><span>Dashboard</span></button>
+        <button class="tab-btn" type="button" data-tab="bookings"><i data-lucide="calendar-check"></i><span>Bookings</span></button>
+        <button class="tab-btn" type="button" data-tab="services"><i data-lucide="sparkles"></i><span>Services</span></button>
+        <button class="tab-btn" type="button" data-tab="users"><i data-lucide="users"></i><span>Users</span></button>
+        <button class="tab-btn" type="button" data-tab="messages"><i data-lucide="mail"></i><span>Messages</span></button>
+      </aside>
+
+      <section>
+        <div data-tab-panel="dashboard">
+          <div class="metric-grid">
+            <article class="metric-card"><span>Total Users</span><strong id="admin-total-users">0</strong></article>
+            <article class="metric-card"><span>Total Bookings</span><strong id="admin-total-bookings">0</strong></article>
+            <article class="metric-card"><span>Pending</span><strong id="admin-pending">0</strong></article>
+            <article class="metric-card"><span>Approved</span><strong id="admin-approved">0</strong></article>
+            <article class="metric-card"><span>Completed</span><strong id="admin-completed">0</strong></article>
+          </div>
+          <div class="dashboard-panel">
+            <h2>Operations Snapshot</h2>
+            <p class="table-muted">Review current bookings, keep services accurate, and monitor user activity from the dashboard tabs.</p>
+          </div>
+        </div>
+
+        <div class="hidden" data-tab-panel="bookings">
+          <div class="table-panel">
+            <div class="table-toolbar">
+              <h2>Manage Bookings</h2>
+              <select class="search-control" id="booking-status-filter" aria-label="Filter bookings by status">
+                <option>All</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr><th>Booking</th><th>Date</th><th>Time</th><th>Status</th><th>Price</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="booking-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-tab-panel="services">
+          <div class="admin-grid">
+            <form class="form-panel form-grid" id="service-form">
+              <div class="field full">
+                <h2 id="service-form-title">Add Service</h2>
+              </div>
+              <div class="field">
+                <label for="name">Service Name</label>
+                <input id="name" name="name" type="text" required>
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                  <option value="Photography">Photography</option>
+                  <option value="Make-Up">Make-Up</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" min="0" step="1000" required>
+              </div>
+              <div class="field">
+                <label for="duration">Duration</label>
+                <input id="duration" name="duration" type="text" placeholder="2 hours" required>
+              </div>
+              <div class="field full">
+                <label for="imageUrl">Image URL</label>
+                <input id="imageUrl" name="imageUrl" type="url" placeholder="https://...">
+              </div>
+              <div class="field full">
+                <label for="imageFile">Upload Image</label>
+                <input id="imageFile" name="imageFile" type="file" accept="image/*">
+              </div>
+              <div class="field full">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required></textarea>
+              </div>
+              <div class="field full form-actions">
+                <button class="btn btn-primary" type="submit"><i data-lucide="save"></i><span id="service-submit-label">Add Service</span></button>
+                <button class="btn btn-outline" type="button" id="reset-service-form"><i data-lucide="rotate-ccw"></i><span>Reset</span></button>
+              </div>
+            </form>
+
+            <div class="table-panel">
+              <h2>Service List</h2>
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Service</th><th>Price</th><th>Actions</th></tr></thead>
+                  <tbody id="service-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-tab-panel="users">
+          <div class="dashboard-panel">
+            <div class="table-toolbar">
+              <h2>Manage Users</h2>
+              <input class="search-control" id="user-search" type="search" placeholder="Search users" aria-label="Search users">
+            </div>
+            <div class="user-list" id="users-list"></div>
+          </div>
+        </div>
+
+        <div class="hidden" data-tab-panel="messages">
+          <div class="dashboard-panel">
+            <h2>Messages</h2>
+            <div class="message-list" id="message-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/admin-dashboard.js"></script>
+</body>
+</html>

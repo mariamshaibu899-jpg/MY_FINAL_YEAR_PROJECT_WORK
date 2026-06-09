@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Client dashboard for LuxeStudio Booking.">
+  <title>Client Dashboard | LuxeStudio Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="client-dashboard">
+  <div id="site-header"></div>
+  <main class="page-shell">
+    <div class="container dashboard-title">
+      <div>
+        <p class="eyebrow">Client Dashboard</p>
+        <h1>Hello, <span id="client-name">Client</span>.</h1>
+        <p id="client-email"></p>
+      </div>
+      <a class="btn btn-primary" href="services.html"><i data-lucide="calendar-plus"></i><span>Book Service</span></a>
+    </div>
+
+    <div class="container dashboard-layout">
+      <aside class="dashboard-panel dashboard-sidebar">
+        <button class="tab-btn active" type="button" data-tab="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+        <button class="tab-btn" type="button" data-tab="bookings"><i data-lucide="calendar-days"></i><span>Bookings</span></button>
+        <button class="tab-btn" type="button" data-tab="profile"><i data-lucide="user-round"></i><span>Profile</span></button>
+      </aside>
+
+      <section>
+        <div data-tab-panel="overview">
+          <div class="metric-grid">
+            <article class="metric-card"><span>Total Bookings</span><strong id="metric-total">0</strong></article>
+            <article class="metric-card"><span>Pending</span><strong id="metric-pending">0</strong></article>
+            <article class="metric-card"><span>Approved</span><strong id="metric-approved">0</strong></article>
+            <article class="metric-card"><span>Completed</span><strong id="metric-completed">0</strong></article>
+            <article class="metric-card"><span>Active</span><strong id="metric-active">0</strong></article>
+          </div>
+          <div class="dashboard-panel">
+            <div class="booking-head">
+              <h2>Recent Bookings</h2>
+              <button class="btn btn-outline btn-small" type="button" data-tab="bookings"><i data-lucide="arrow-right"></i><span>View All</span></button>
+            </div>
+            <div class="booking-list" id="client-bookings-overview"></div>
+          </div>
+        </div>
+
+        <div class="hidden" data-tab-panel="bookings">
+          <div class="dashboard-panel">
+            <div class="booking-head">
+              <h2>Booking History</h2>
+              <a class="btn btn-outline btn-small" href="services.html"><i data-lucide="plus"></i><span>New Booking</span></a>
+            </div>
+            <div class="booking-list" id="client-bookings-full"></div>
+          </div>
+        </div>
+
+        <div class="hidden" data-tab-panel="profile">
+          <form class="dashboard-panel form-grid" id="profile-form">
+            <div class="field full">
+              <label for="fullname">Full Name</label>
+              <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" disabled>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field full">
+              <button class="btn btn-primary" type="submit"><i data-lucide="save"></i><span>Save Profile</span></button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/client-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return signedIn() && userDoc().data.role == 'admin';
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function validUserProfile() {
+      return request.resource.data.keys().hasOnly(['uid', 'fullname', 'email', 'phone', 'role', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'client';
+    }
+
+    match /users/{userId} {
+      allow create: if isOwner(userId) && validUserProfile();
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['fullname', 'phone', 'updatedAt'])
+        || isAdmin();
+      allow delete: if false;
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /gallery/{imageId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasOnly(['fullname', 'email', 'subject', 'message', 'createdAt'])
+        && request.resource.data.fullname is string
+        && request.resource.data.email is string
+        && request.resource.data.subject is string
+        && request.resource.data.message is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Pending';
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow update: if isAdmin()
+        || (
+          isOwner(resource.data.userId)
+          && request.resource.data.diff(resource.data).changedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status == 'Cancelled'
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /bookingSlots/{slotId} {
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Pending';
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.userId == request.auth.uid
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.status == 'Cancelled'
+        )
+        || (
+          signedIn()
+          && resource.data.status in ['Rejected', 'Completed', 'Cancelled']
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.status == 'Pending'
+        );
+      allow delete: if isAdmin();
+    }
+  }
+}

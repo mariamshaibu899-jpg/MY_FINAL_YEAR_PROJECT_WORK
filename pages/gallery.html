@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View LuxeStudio photography and make-up gallery images.">
+  <title>Gallery | LuxeStudio Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="gallery">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero" style="--hero-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85');">
+      <div class="hero-media"></div>
+      <div class="hero-overlay"></div>
+      <div class="container page-hero-content reveal">
+        <p class="eyebrow">Studio Gallery</p>
+        <h1>Real beauty, clean frames.</h1>
+        <p>Filter the gallery by category, search by style, and preview images in a focused lightbox.</p>
+      </div>
+    </section>
+    <section class="page-shell">
+      <div class="container filter-panel">
+        <div class="filter-bar">
+          <div class="chip-group" id="gallery-categories"></div>
+          <input class="search-control" id="gallery-search" type="search" placeholder="Search gallery" aria-label="Search gallery">
+        </div>
+      </div>
+      <div class="container gallery-grid" id="gallery-grid"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/gallery.js"></script>
+</body>
+</html>
